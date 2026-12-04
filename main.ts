@@ -30,6 +30,12 @@ function assertSingleLine(line: string): void {
 
 function assertGate(line: string): void {
   assertSingleLine(line);
+  // No leading or trailing padding: the gate counts the line exactly as
+  // written, so stray whitespace would silently inflate the char count and
+  // change what the judge reads, even though the words look the same.
+  if (line !== line.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
   const words = countWords(line);
   if (words < 1) {
     throw new Error("entry is empty");
